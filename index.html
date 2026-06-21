@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Clock</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:black;
+}
+
+.clock-container{
+    text-align:center;
+    background:lightcoral;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+#clock{
+    font-size:50px;
+    font-weight:bold;
+    color:green;
+}
+
+#date{
+    margin-top:15px;
+    font-size:20px;
+    color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="clock-container">
+    <h1>Digital Clock</h1>
+    <div id="clock">00:00:00</div>
+    <div id="date">Loading...</div>
+</div>
+
+<script>
+
+function updateClock(){
+
+    const now = new Date();
+
+    let hours = now.getHours();
+    let minutes = now.getMinutes();
+    let seconds = now.getSeconds();
+
+    let ampm = hours >= 12 ? "PM" : "AM";
+
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+
+    hours = String(hours).padStart(2,'0');
+    minutes = String(minutes).padStart(2,'0');
+    seconds = String(seconds).padStart(2,'0');
+
+    document.getElementById("clock").innerHTML =
+        `${hours}:${minutes}:${seconds} ${ampm}`;
+
+    document.getElementById("date").innerHTML =
+        now.toDateString();
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+</script>
+
+</body>
+</html>
